@@ -1,0 +1,6 @@
+Shield Fixes integration adapted from the user-supplied ShieldFixes-main archive.
+Author: Walksy
+Source: https://github.com/Walksy/ShieldFixes
+The supplied fabric.mod.json declares MIT. No LICENSE file was present in
+that archive; this notice does not invent an upstream copyright statement.
+WalksyLib 2.0.0+1.21.11 is bundled as a dependency with its own metadata/notices.

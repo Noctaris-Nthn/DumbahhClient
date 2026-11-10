@@ -1,0 +1,31 @@
+{
+  "required": false,
+  "package": "com.nthn.dumbahh.mixin.fp",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "FullbrightMixin",
+    "PumpkinMixin",
+    "FireMixin",
+    "FreelookCameraMixin",
+    "FreelookTurnMixin",
+    "OutlineMixin",
+    "FogMixin",
+    "HitColorMixin",
+    "TabListMixin",
+    "PongMixin",
+    "ShieldLivingEntityMixin",
+    "ShieldLocalPlayerMixin",
+    "ShieldMinecraftMixin",
+    "ShieldAvatarRendererMixin",
+    "SkyRendererMixin",
+    "ClientTimeMixin",
+    "ChatHistoryMixin",
+    "ShieldIsUsingItemMixin",
+    "OwnNametagShowMixin",
+    "OwnNametagTextMixin",
+    "InventoryBackgroundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
