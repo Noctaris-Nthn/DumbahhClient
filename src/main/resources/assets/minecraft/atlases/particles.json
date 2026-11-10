@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "dumbahh:particle/ambience/sparkle",
+      "sprite": "dumbahh:particle/ambience/sparkle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dumbahh:particle/ambience/butterfly",
+      "sprite": "dumbahh:particle/ambience/butterfly"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dumbahh:particle/ambience/petal",
+      "sprite": "dumbahh:particle/ambience/petal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dumbahh:particle/ambience/leaf",
+      "sprite": "dumbahh:particle/ambience/leaf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dumbahh:particle/ambience/feather",
+      "sprite": "dumbahh:particle/ambience/feather"
+    }
+  ]
+}
