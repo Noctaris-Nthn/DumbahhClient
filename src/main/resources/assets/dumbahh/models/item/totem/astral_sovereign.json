@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dumbahh:item/totem/astral_sovereign_1",
+    "layer1": "dumbahh:item/totem/astral_sovereign_2"
+  }
+}

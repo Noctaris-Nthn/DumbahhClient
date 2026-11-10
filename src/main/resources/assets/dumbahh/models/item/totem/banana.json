@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dumbahh:item/totem/banana_1",
+    "layer1": "dumbahh:item/totem/banana_2"
+  }
+}

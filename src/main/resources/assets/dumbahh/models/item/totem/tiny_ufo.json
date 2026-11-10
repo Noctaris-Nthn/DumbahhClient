@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dumbahh:item/totem/tiny_ufo_1",
+    "layer1": "dumbahh:item/totem/tiny_ufo_2"
+  }
+}
