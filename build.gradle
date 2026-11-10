@@ -1,0 +1,46 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.15.5' }
+version = '0.6.0'
+group = 'com.nthn.dumbahh'
+base { archivesName = 'dumbahh-client' }
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+	flatDir {
+    dirs 'libs'
+}
+    }
+}
+dependencies {
+    // Build the supplied Continuity source and copy its remapped JAR to this path.
+    // Fabric Loader resolves this nested mod together with any installed copy.
+    modImplementation 'local:continuity:1.21.11'
+    include 'local:continuity:1.21.11'
+
+    // Bundled Pearl Trail mod (com.nthn.pearltrail); the Dumbahh module switch mirrors its
+    // config/pearltrail.json "Enabled" value through PearlTrailBridge.
+    modImplementation 'local:pearltrail:1.0.1'
+    include 'local:pearltrail:1.0.1'
+
+    // Client-side cape physics (Fabric 1.21.11).
+    modImplementation 'maven.modrinth:9gNVPfzw:I2qBDNJ3'
+    include 'maven.modrinth:9gNVPfzw:I2qBDNJ3'
+
+    // Tracker used by the supplied ShieldFixes source; bundled automatically.
+    modImplementation 'maven.modrinth:walksylib:2.0.5+1.21.11'
+    include 'maven.modrinth:walksylib:2.0.5+1.21.11'
+    // Pinned AppleSkin 3.0.8 for Fabric 1.21.11, bundled in the built client JAR.
+    modImplementation 'maven.modrinth:appleskin:59ti1rvg'
+    include 'maven.modrinth:appleskin:59ti1rvg'
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings "net.fabricmc:yarn:1.21.11+build.3:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
+jar { from('LICENSE') }
+
+apply from: 'protection.gradle'
