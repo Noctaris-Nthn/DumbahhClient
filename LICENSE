@@ -1,21 +1,29 @@
-MIT License
+Dumbahh Client — All Rights Reserved
+Copyright (c) 2026 Nthn ("the Owner")
 
-Copyright (c) 2026 Noctaris-Nthn
+This mod and all of its files are the property of the Owner. All rights
+reserved. This license grants you a limited, revocable, non-exclusive right to
+use the mod as distributed by the Owner — nothing more.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You MAY:
+  * Install and play with the mod on your own Minecraft client, using the file
+    exactly as it was given to you by the Owner.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may NOT, without the Owner's prior written permission:
+  * Copy, share, forward, re-upload, publish, or redistribute the mod or any
+    of its files, in original or modified form, to any person, website,
+    launcher, server, or mod pack.
+  * Modify, adapt, translate, patch, decompile, or reverse engineer the mod,
+    or create derivative works from it. Only the Owner may change or modify
+    the mod.
+  * Sell, rent, or bundle the mod, or claim it as your own work.
+  * Remove or alter this notice, or any bundled third-party license notices.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+THE MOD IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+THE OWNER IS NOT LIABLE FOR ANY DAMAGES ARISING FROM ITS USE.
+
+For anything not covered above, contact the Owner (Nthn).
+
+Bundled third-party components keep their own licenses; see the notices in the
+"licenses/" and "META-INF/" folders inside the mod file (fonts, ShieldFixes,
+ShulkerBoxTooltip, visual client by Alatic, and others).
