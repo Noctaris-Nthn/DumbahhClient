@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "dumbahh",
+  "version": "${version}",
+  "name": "Dumbahh Client",
+  "description": "Overall Minecraft Client: For dumbahh people, Made by Nethan)",
+  "authors": [
+    "Nthn"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "icon": "assets/dumbahh/icon.png",
+  "entrypoints": {
+    "client": [
+      "com.nthn.dumbahh.DumbahhClient",
+      "com.nthn.dumbahh.WaypointChat"
+    ],
+    "appleskin": [
+      "com.nthn.dumbahh.integration.AppleSkinIntegration"
+    ],
+    "main": [
+      "com.nthn.dumbahh.AnchorParticleType",
+      "com.nthn.dumbahh.totem.TotemParticleType"
+    ]
+  },
+  "mixins": [
+    "dumbahh.mixins.json",
+    "dumbahh.fp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "appleskin": ">=3.0.8",
+    "walksylib": ">=2.0.0"
+  }
+}
