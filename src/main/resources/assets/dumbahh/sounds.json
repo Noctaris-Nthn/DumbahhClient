@@ -1,0 +1,331 @@
+{
+  "totem_goon": {
+    "sounds": [
+      "dumbahh:totem_goon"
+    ]
+  },
+  "totem_1": {
+    "sounds": [
+      "dumbahh:totem_1"
+    ]
+  },
+  "totem_2": {
+    "sounds": [
+      "dumbahh:totem_2"
+    ]
+  },
+  "totem_3": {
+    "sounds": [
+      "dumbahh:totem_3"
+    ]
+  },
+  "totem_4": {
+    "sounds": [
+      "dumbahh:totem_4"
+    ]
+  },
+  "totem_5": {
+    "sounds": [
+      "dumbahh:totem_5"
+    ]
+  },
+  "totem_discombob": {
+    "sounds": [
+      "dumbahh:totem_discombob"
+    ]
+  },
+  "totem_1_boost_125": {
+    "sounds": [
+      "dumbahh:totem_1_boost_125"
+    ]
+  },
+  "totem_1_boost_150": {
+    "sounds": [
+      "dumbahh:totem_1_boost_150"
+    ]
+  },
+  "totem_1_boost_175": {
+    "sounds": [
+      "dumbahh:totem_1_boost_175"
+    ]
+  },
+  "totem_1_boost_200": {
+    "sounds": [
+      "dumbahh:totem_1_boost_200"
+    ]
+  },
+  "totem_1_boost_225": {
+    "sounds": [
+      "dumbahh:totem_1_boost_225"
+    ]
+  },
+  "totem_1_boost_250": {
+    "sounds": [
+      "dumbahh:totem_1_boost_250"
+    ]
+  },
+  "totem_1_boost_275": {
+    "sounds": [
+      "dumbahh:totem_1_boost_275"
+    ]
+  },
+  "totem_1_boost_300": {
+    "sounds": [
+      "dumbahh:totem_1_boost_300"
+    ]
+  },
+  "totem_2_boost_125": {
+    "sounds": [
+      "dumbahh:totem_2_boost_125"
+    ]
+  },
+  "totem_2_boost_150": {
+    "sounds": [
+      "dumbahh:totem_2_boost_150"
+    ]
+  },
+  "totem_2_boost_175": {
+    "sounds": [
+      "dumbahh:totem_2_boost_175"
+    ]
+  },
+  "totem_2_boost_200": {
+    "sounds": [
+      "dumbahh:totem_2_boost_200"
+    ]
+  },
+  "totem_2_boost_225": {
+    "sounds": [
+      "dumbahh:totem_2_boost_225"
+    ]
+  },
+  "totem_2_boost_250": {
+    "sounds": [
+      "dumbahh:totem_2_boost_250"
+    ]
+  },
+  "totem_2_boost_275": {
+    "sounds": [
+      "dumbahh:totem_2_boost_275"
+    ]
+  },
+  "totem_2_boost_300": {
+    "sounds": [
+      "dumbahh:totem_2_boost_300"
+    ]
+  },
+  "totem_3_boost_125": {
+    "sounds": [
+      "dumbahh:totem_3_boost_125"
+    ]
+  },
+  "totem_3_boost_150": {
+    "sounds": [
+      "dumbahh:totem_3_boost_150"
+    ]
+  },
+  "totem_3_boost_175": {
+    "sounds": [
+      "dumbahh:totem_3_boost_175"
+    ]
+  },
+  "totem_3_boost_200": {
+    "sounds": [
+      "dumbahh:totem_3_boost_200"
+    ]
+  },
+  "totem_3_boost_225": {
+    "sounds": [
+      "dumbahh:totem_3_boost_225"
+    ]
+  },
+  "totem_3_boost_250": {
+    "sounds": [
+      "dumbahh:totem_3_boost_250"
+    ]
+  },
+  "totem_3_boost_275": {
+    "sounds": [
+      "dumbahh:totem_3_boost_275"
+    ]
+  },
+  "totem_3_boost_300": {
+    "sounds": [
+      "dumbahh:totem_3_boost_300"
+    ]
+  },
+  "totem_4_boost_125": {
+    "sounds": [
+      "dumbahh:totem_4_boost_125"
+    ]
+  },
+  "totem_4_boost_150": {
+    "sounds": [
+      "dumbahh:totem_4_boost_150"
+    ]
+  },
+  "totem_4_boost_175": {
+    "sounds": [
+      "dumbahh:totem_4_boost_175"
+    ]
+  },
+  "totem_4_boost_200": {
+    "sounds": [
+      "dumbahh:totem_4_boost_200"
+    ]
+  },
+  "totem_4_boost_225": {
+    "sounds": [
+      "dumbahh:totem_4_boost_225"
+    ]
+  },
+  "totem_4_boost_250": {
+    "sounds": [
+      "dumbahh:totem_4_boost_250"
+    ]
+  },
+  "totem_4_boost_275": {
+    "sounds": [
+      "dumbahh:totem_4_boost_275"
+    ]
+  },
+  "totem_4_boost_300": {
+    "sounds": [
+      "dumbahh:totem_4_boost_300"
+    ]
+  },
+  "totem_5_boost_125": {
+    "sounds": [
+      "dumbahh:totem_5_boost_125"
+    ]
+  },
+  "totem_5_boost_150": {
+    "sounds": [
+      "dumbahh:totem_5_boost_150"
+    ]
+  },
+  "totem_5_boost_175": {
+    "sounds": [
+      "dumbahh:totem_5_boost_175"
+    ]
+  },
+  "totem_5_boost_200": {
+    "sounds": [
+      "dumbahh:totem_5_boost_200"
+    ]
+  },
+  "totem_5_boost_225": {
+    "sounds": [
+      "dumbahh:totem_5_boost_225"
+    ]
+  },
+  "totem_5_boost_250": {
+    "sounds": [
+      "dumbahh:totem_5_boost_250"
+    ]
+  },
+  "totem_5_boost_275": {
+    "sounds": [
+      "dumbahh:totem_5_boost_275"
+    ]
+  },
+  "totem_5_boost_300": {
+    "sounds": [
+      "dumbahh:totem_5_boost_300"
+    ]
+  },
+  "totem_discombob_boost_125": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_125"
+    ]
+  },
+  "totem_discombob_boost_150": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_150"
+    ]
+  },
+  "totem_discombob_boost_175": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_175"
+    ]
+  },
+  "totem_discombob_boost_200": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_200"
+    ]
+  },
+  "totem_discombob_boost_225": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_225"
+    ]
+  },
+  "totem_discombob_boost_250": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_250"
+    ]
+  },
+  "totem_discombob_boost_275": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_275"
+    ]
+  },
+  "totem_discombob_boost_300": {
+    "sounds": [
+      "dumbahh:totem_discombob_boost_300"
+    ]
+  },
+  "totem_goon_boost_125": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_125"
+    ]
+  },
+  "totem_goon_boost_150": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_150"
+    ]
+  },
+  "totem_goon_boost_175": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_175"
+    ]
+  },
+  "totem_goon_boost_200": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_200"
+    ]
+  },
+  "totem_goon_boost_225": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_225"
+    ]
+  },
+  "totem_goon_boost_250": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_250"
+    ]
+  },
+  "totem_goon_boost_275": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_275"
+    ]
+  },
+  "totem_goon_boost_300": {
+    "sounds": [
+      "dumbahh:totem_goon_boost_300"
+    ]
+  },
+  "vanilla_player_hurt": {
+    "sounds": [
+      "dumbahh:vanilla_player_hurt_1",
+      "dumbahh:vanilla_player_hurt_2",
+      "dumbahh:vanilla_player_hurt_3"
+    ]
+  },
+  "custom_player_hurt": {
+    "sounds": [
+      "dumbahh:custom_player_hurt_1",
+      "dumbahh:custom_player_hurt_2",
+      "dumbahh:custom_player_hurt_3"
+    ]
+  }
+}
