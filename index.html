@@ -12,72 +12,78 @@
     --fg:#f2f2f2;
     --muted:#8b8b92;
     --line:#222226;
-    --accent:#ff4655;
-    --accent-glow:rgba(255,70,85,0.15);
+    --accent:#ffc832;
+    --accent-glow:rgba(255,200,50,0.2);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html, body { height: 100%; overflow: hidden; }
   body {
-    min-height: 100vh;
+    height: 100vh;
+    width: 100vw;
     display: flex;
     flex-direction: column;
     background: var(--bg);
     color: var(--fg);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-    overflow-x: hidden;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
     position: relative;
   }
   /* Animated background canvas */
   #bg-canvas {
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 0;
     pointer-events: none;
+    display: block;
   }
   .page-wrap {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    height: 100%;
     position: relative;
     z-index: 1;
   }
   main {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 64px;
+    grid-template-columns: 1fr 600px;
+    gap: 48px;
     align-items: center;
-    max-width: 1200px;
+    max-width: 1350px;
     margin: 0 auto;
-    padding: 64px 48px;
+    padding: 32px 40px;
     width: 100%;
+    min-height: 0; /* allows flex child to shrink */
   }
   .content {
-    max-width: 560px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .logo {
-    width: 100px;
-    height: 100px;
-    border-radius: 14px;
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
     box-shadow:
-      0 8px 32px rgba(255,70,85,0.12),
-      0 2px 8px rgba(0,0,0,0.4);
-    margin-bottom: 20px;
+      0 6px 24px rgba(255,200,50,0.12),
+      0 2px 6px rgba(0,0,0,0.4);
+    margin-bottom: 14px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   .logo:hover {
     transform: scale(1.05) rotate(-1deg);
     box-shadow:
-      0 16px 48px rgba(255,70,85,0.2),
-      0 4px 16px rgba(0,0,0,0.5);
+      0 12px 32px rgba(255,200,50,0.25),
+      0 4px 12px rgba(0,0,0,0.5);
   }
   h1 {
-    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
     letter-spacing: -0.03em;
     line-height: 1.05;
-    background: linear-gradient(135deg, var(--fg) 0%, #b0b0b8 100%);
+    background: linear-gradient(135deg, #ffc832 0%, #f2f2f2 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -85,22 +91,22 @@
   }
   .sub {
     color: var(--muted);
-    margin-top: 16px;
-    font-size: 1.15rem;
-    line-height: 1.6;
+    margin-top: 10px;
+    font-size: 1.05rem;
+    line-height: 1.5;
     text-align: left;
   }
   .button {
-    margin-top: 36px;
-    padding: 16px 32px;
-    background: linear-gradient(135deg, var(--accent) 0%, #e03a4a 100%);
-    color: var(--bg);
+    margin-top: 22px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #ffc832 0%, #e6a81e 100%);
+    color: #0d0d0c;
     border-radius: 10px;
     text-decoration: none;
     font-weight: 700;
     letter-spacing: 0.02em;
     box-shadow:
-      0 4px 24px var(--accent-glow),
+      0 4px 20px rgba(255,200,50,0.25),
       0 1px 2px rgba(0,0,0,0.3);
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     position: relative;
@@ -111,101 +117,397 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
     opacity: 0;
     transition: opacity 0.2s ease;
   }
   .button:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 8px 32px var(--accent-glow),
+      0 8px 32px rgba(255,200,50,0.35),
       0 2px 8px rgba(0,0,0,0.4);
     opacity: 1;
   }
   .button:hover::before { opacity: 1; }
   .button:active { transform: translateY(0); }
   .button:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid #ffc832;
     outline-offset: 3px;
   }
+  .button[style*="pointer-events: none"] {
+    background: linear-gradient(135deg, #5a4a1a 0%, #3d3214 100%);
+    color: #6b5a2a;
+    box-shadow: none;
+  }
+  .version-selector {
+    margin-top: 18px;
+  }
+  .version-select-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .version-select {
+    width: 100%;
+    max-width: 260px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b8b92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px 16px;
+    padding-right: 36px;
+  }
+  .version-select:hover {
+    border-color: rgba(255,200,50,0.5);
+    background: rgba(255,255,255,0.05);
+  }
+  .version-select:focus {
+    outline: none;
+    border-color: #ffc832;
+    box-shadow: 0 0 0 3px rgba(255,200,50,0.2);
+  }
+  .version-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .version-select option:disabled {
+    color: var(--muted);
+  }
+
+  .version-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .version-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .version-badge:hover {
+    transform: translateY(-2px);
+  }
+  .version-badge.current {
+    border-color: rgba(255,200,50,0.4);
+    background: rgba(255,200,50,0.08);
+  }
+  .version-badge.current:hover {
+    border-color: #ffc832;
+    background: rgba(255,200,50,0.15);
+  }
+  .version-badge.soon {
+    border-color: rgba(255,70,85,0.35);
+    background: rgba(255,70,85,0.06);
+    opacity: 0.7;
+  }
+  .version-badge.soon:hover {
+    border-color: #ff4655;
+    background: rgba(255,70,85,0.15);
+    opacity: 1;
+  }
+  .version-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8a7a3a;
+    margin-bottom: 1px;
+  }
+  .version-badge.current .version-label { color: rgba(255,200,50,0.8); }
+  .version-badge.soon .version-label { color: rgba(255,70,85,0.8); }
+  .version-number {
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    letter-spacing: -0.02em;
+  }
+  .version-badge.current .version-number { color: #ffc832; }
+  .version-badge.soon .version-number { color: #ff4655; }
+
   .features {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 48px;
+    gap: 10px;
+    margin-top: 28px;
   }
   .feature-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 24px;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    background: linear-gradient(135deg, #1a1a18 0%, #0f0f0e 100%);
+    border: 1px solid #3d361a;
+    border-radius: 10px;
+    padding: 16px 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,200,50,0.03) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
   }
   .feature-card:hover {
-    transform: translateX(8px);
-    border-color: var(--accent);
-    background: rgba(255,70,85,0.06);
+    transform: translateX(6px);
+    border-color: #ffc832;
+    box-shadow:
+      0 8px 24px rgba(255,200,50,0.1),
+      0 0 0 1px rgba(255,200,50,0.15) inset;
+  }
+  .feature-card:hover::before {
+    opacity: 1;
   }
   .feature-card strong {
     display: block;
-    font-size: 1.05rem;
-    margin-bottom: 6px;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: #ffc832;
+    font-weight: 700;
   }
   .feature-card span {
-    color: var(--muted);
-    font-size: 0.9rem;
+    color: #b8a870;
+    font-size: 0.85rem;
     line-height: 1.4;
   }
   .art-side {
     display: flex;
     justify-content: center;
-    align-items: center;
-  }
-  .art-img {
+    align-items: flex-start;
     width: 100%;
-    max-width: 420px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    box-shadow:
-      0 16px 48px rgba(0,0,0,0.5),
-      0 0 0 1px rgba(255,70,85,0.08) inset;
-    opacity: 0.95;
-    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
-  .art-img:hover {
+  .gallery {
+    --border-size: 3px;
+    --border-color: rgba(255,200,50,0.4);
+    --grid-cols: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    display: grid;
+    grid-template-columns: var(--grid-cols);
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    transition: grid 300ms ease-in-out;
+    counter-reset: --card-counter;
+  }
+  .gallery:has(:nth-child(1):hover) { --grid-cols: 6fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; }
+  .gallery:has(:nth-child(2):hover) { --grid-cols: 1fr 1fr 1fr 6fr 1fr 1fr 1fr 1fr 1fr; }
+  .gallery:has(:nth-child(3):hover) { --grid-cols: 1fr 1fr 1fr 1fr 1fr 6fr 1fr 1fr 1fr; }
+  .gallery:has(:nth-child(4):hover) { --grid-cols: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 6fr 1fr; }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 0 25% / 0 0 0 45%;
+    transition: all 300ms ease-in-out;
+    border: var(--border-size) solid var(--border-color);
+    background-image: var(--bg-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(255,200,50,0.05);
+    grid-row: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .gallery-item:first-child {
+    border-radius: 0 0 0 0 / 0 0 0 200px;
+  }
+  .gallery-item:hover,
+  .gallery-item:hover + .gallery-item {
+    border-radius: 0;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / span 3; }
+  .gallery-item:nth-child(2) { grid-column: 3 / span 3; }
+  .gallery-item:nth-child(3) { grid-column: 5 / span 3; }
+  .gallery-item:nth-child(4) { grid-column: 7 / span 3; }
+
+  .gallery-item::after {
+    content: counter(--card-counter) ".";
+    counter-increment: --card-counter;
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffc832;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    transition: transform 150ms ease-in-out;
+    transform: scale(0);
+    z-index: 2;
+  }
+  .gallery-item:hover::after {
+    transform: scale(1);
+  }
+
+  .gallery-item .gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    font-size: 0.7rem;
+    color: #b8a870;
+    text-align: left;
+    background: linear-gradient(180deg, transparent 0%, rgba(16,16,18,0.95) 100%);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 200ms ease-in-out, transform 200ms ease-in-out;
+    z-index: 2;
+  }
+  .gallery-item:hover .gallery-caption {
     opacity: 1;
-    transform: scale(1.01);
-    box-shadow:
-      0 24px 64px rgba(0,0,0,0.6),
-      0 0 0 1px rgba(255,70,85,0.2) inset;
+    transform: translateY(0);
   }
   footer {
     color: var(--muted);
-    font-size: .8rem;
-    padding: 24px 48px;
+    font-size: 0.75rem;
+    padding: 16px 40px;
     text-align: center;
     border-top: 1px solid var(--line);
-    margin-top: auto;
+    flex-shrink: 0;
+  }
+  .credit {
+    position: fixed;
+    bottom: 16px;
+    right: 24px;
+    font-size: 0.7rem;
+    color: #8a7a3a;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .credit:hover {
+    opacity: 1;
+    color: #ffc832;
+  }
+
+  .private-notice {
+    margin-top: 24px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, rgba(255,200,50,0.04) 0%, rgba(255,200,50,0.01) 100%);
+    border: 1px solid rgba(255,200,50,0.15);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .private-text {
+    font-size: 0.65rem;
+    color: #b8a048;
+    line-height: 1.4;
+    margin: 0 0 4px 0;
+    font-weight: 500;
+  }
+  .obfuscated-text {
+    font-size: 0.55rem;
+    color: #8a7a3a;
+    margin: 0;
+    opacity: 0.6;
+    font-style: italic;
+    letter-spacing: 0.02em;
   }
   @media (max-width: 980px) {
     main {
       grid-template-columns: 1fr;
-      gap: 48px;
+      gap: 36px;
       text-align: center;
-      padding: 48px 24px;
+      padding: 32px 24px;
     }
     .content { max-width: 100%; }
     h1, .sub { text-align: center; }
     .button { margin-left: auto; margin-right: auto; display: block; text-align: center; }
     .feature-card:hover { transform: translateY(-4px); }
     .art-side { order: -1; }
-    footer { padding: 24px; }
+    footer { padding: 16px 24px; }
+    .gallery { width: 100%; aspect-ratio: 2 / 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     #bg-canvas { display: none; }
-    .button, .feature-card, .art-img, .logo { transition: none; }
+    .button, .feature-card, .art-img, .logo, .gallery-item { transition: none; }
+  }
+
+  /* Lightbox styles */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 24px;
+  }
+  .lightbox.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .lightbox.open .lightbox-img {
+    transform: scale(1);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: var(--fg);
+    font-size: 2rem;
+    line-height: 1;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 1001;
+  }
+  .lightbox-close:hover {
+    background: rgba(255,70,85,0.8);
+    transform: scale(1.1);
+  }
+  .lightbox-caption {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #b8a870;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0 24px;
+    max-width: 90%;
+  }
+  .gallery-item {
+    cursor: zoom-in;
   }
 </style>
 </head>
@@ -214,38 +516,93 @@
 <div class="page-wrap">
   <main>
     <div class="content">
-      <img class="logo" src="https://github.com/Noctaris-Nthn/DumbahhClient/raw/main/src/main/resources/assets/dumbahh/icon.png" alt="Dumbahh Client logo" loading="eager" decoding="async" onerror="this.src='logo.png'">
+      <img class="logo" src="https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/favicon.svg" alt="Dumbahh Client logo" loading="eager" decoding="async">
       <h1>Dumbahh Client</h1>
       <p class="sub">A Fabric client mod for Minecraft 1.21.11.</p>
 
-      <a class="button"
+      <div class="version-selector">
+        <label for="version-select" class="version-select-label">Version</label>
+        <select id="version-select" class="version-select" aria-label="Select version">
+          <option value="1.21.11" data-url="https://github.com/Noctaris-Nthn/DumbahhClient/releases/download/main/dumbahh-client-0.6.7-prot4.jar" data-filename="dumbahh-client-0.6.7-prot4.jar" selected>
+            1.21.11 (Current)
+          </option>
+          <option value="26.2" data-url="#" data-filename="dumbahh-client-26.2.jar" disabled>
+            26.2 (Releasing soon)
+          </option>
+          <option value="26.4" data-url="#" data-filename="dumbahh-client-26.4.jar" disabled>
+            26.4 (Releasing soon)
+          </option>
+        </select>
+      </div>
+
+      <a id="download-btn" class="button"
          href="https://github.com/Noctaris-Nthn/DumbahhClient/releases/download/main/dumbahh-client-0.6.7-prot4.jar"
          download="dumbahh-client-0.6.7-prot4.jar">
         Download
       </a>
 
+      <div class="version-badges">
+        <span class="version-badge current">
+          <span class="version-label">Current</span>
+          <span class="version-number">1.21.11</span>
+        </span>
+        <span class="version-badge soon">
+          <span class="version-label">Releasing soon</span>
+          <span class="version-number">26.2</span>
+        </span>
+        <span class="version-badge soon">
+          <span class="version-label">Releasing soon</span>
+          <span class="version-number">26.4</span>
+        </span>
+      </div>
+
       <div class="features">
         <div class="feature-card">
           <strong>Modules</strong>
-          <span>Toggle what you want</span>
+          <span>Toggle any module; there is over 100 of them</span>
         </div>
         <div class="feature-card">
           <strong>HUD</strong>
-          <span>Info on your screen</span>
+          <span>Just some normal looking HUDs frfr</span>
         </div>
         <div class="feature-card">
-          <strong>Sky effects</strong>
-          <span>A nicer view</span>
+          <strong>Sky Effects</strong>
+          <span>Will melt your PC.</span>
         </div>
+      </div>
+
+      <div class="private-notice">
+        <p class="private-text">This is a private client. You are not allowed to share this with anyone else unless the author explicitly permits it.</p>
+        <p class="obfuscated-text">it's obfuscated anyways</p>
       </div>
     </div>
 
     <div class="art-side">
-      <img class="art-img" src="https://github.com/Noctaris-Nthn/DumbahhClient/raw/main/src/main/resources/assets/dumbahh/textures/gui/goon/art12.png" alt="Dumbahh Client artwork" loading="lazy" decoding="async" onerror="this.src='art12.png'">
+      <div class="gallery">
+        <div class="gallery-item" style="--bg-img: url('https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/art12.png')" data-full="https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/art12.png">
+          <figcaption class="gallery-caption">Artwork</figcaption>
+        </div>
+        <div class="gallery-item" style="--bg-img: url('https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-26.2.png')" data-full="https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-26.2.png">
+          <figcaption class="gallery-caption">26.2 preview</figcaption>
+        </div>
+        <div class="gallery-item" style="--bg-img: url('https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-2.png')" data-full="https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-2.png">
+          <figcaption class="gallery-caption">26.2 gameplay</figcaption>
+        </div>
+        <div class="gallery-item" style="--bg-img: url('https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-3.png')" data-full="https://github.com/Noctaris-Nthn/DumbahhClient/raw/4b1d04224617276e80f5247f5fc66599eea02c40/website/screenshot-3.png">
+          <figcaption class="gallery-caption">UI showcase</figcaption>
+        </div>
+      </div>
     </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img class="lightbox-img" src="" alt="">
+    <div class="lightbox-caption"></div>
+  </div>
   </main>
 
   <footer>Not affiliated with Mojang or Microsoft.</footer>
+  <div class="credit">Made by: Nthn :)</div>
 </div>
 
 <script>
@@ -268,14 +625,16 @@
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cw = canvas.width = innerWidth * dpr;
-    ch = canvas.height = innerHeight * dpr;
-    canvas.style.width = innerWidth + 'px';
-    canvas.style.height = innerHeight + 'px';
+    const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+    const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+    cw = canvas.width = vw * dpr;
+    ch = canvas.height = vh * dpr;
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // logical size
-    cw = innerWidth;
-    ch = innerHeight;
+    cw = vw;
+    ch = vh;
     cwExt = cw + WRAP_MARGIN * 2;
     chExt = ch + WRAP_MARGIN * 2;
     initGrid();
@@ -348,7 +707,7 @@
       if (vx >= -p.r && vx <= cw + p.r && vy >= -p.r && vy <= ch + p.r) {
         ctx.beginPath();
         ctx.arc(vx, vy, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,70,85,${p.alpha})`;
+        ctx.fillStyle = `rgba(255,200,50,${p.alpha})`;
         ctx.fill();
       }
     }
@@ -382,7 +741,7 @@
                 ctx.beginPath();
                 ctx.moveTo(vx1, vy1);
                 ctx.lineTo(vx2, vy2);
-                ctx.strokeStyle = `rgba(255,70,85,${opacity})`;
+                ctx.strokeStyle = `rgba(255,200,50,${opacity})`;
                 ctx.stroke();
               }
             }
@@ -418,7 +777,7 @@
                     ctx.beginPath();
                     ctx.moveTo(vx1, vy1);
                     ctx.lineTo(vx2, vy2);
-                    ctx.strokeStyle = `rgba(255,70,85,${opacity})`;
+                    ctx.strokeStyle = `rgba(255,200,50,${opacity})`;
                     ctx.stroke();
                   }
                 }
@@ -435,6 +794,73 @@
   window.addEventListener('resize', resize);
   resize();
   requestAnimationFrame(step);
+})();
+
+/* Version selector — updates download button */
+(() => {
+  const select = document.getElementById('version-select');
+  const btn = document.getElementById('download-btn');
+  if (!select || !btn) return;
+
+  select.addEventListener('change', () => {
+    const opt = select.options[select.selectedIndex];
+    const url = opt.dataset.url;
+    const filename = opt.dataset.filename;
+    if (url && url !== '#') {
+      btn.href = url;
+      btn.download = filename;
+      btn.textContent = 'Download';
+      btn.style.pointerEvents = 'auto';
+      btn.style.opacity = '1';
+    } else {
+      btn.href = '#';
+      btn.removeAttribute('download');
+      btn.textContent = 'Coming soon';
+      btn.style.pointerEvents = 'none';
+      btn.style.opacity = '0.6';
+    }
+  });
+})();
+
+/* Lightbox — click to zoom gallery images */
+(() => {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.querySelector('.lightbox-img');
+  const lightboxCaption = document.querySelector('.lightbox-caption');
+  const lightboxClose = document.querySelector('.lightbox-close');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  if (!lightbox || !lightboxImg) return;
+
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    lightboxImg.src = '';
+    lightboxCaption.textContent = '';
+  }
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const fullSrc = item.dataset.full;
+      const caption = item.querySelector('.gallery-caption')?.textContent || '';
+      if (fullSrc) openLightbox(fullSrc, caption);
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
 })();
 </script>
 </body>
