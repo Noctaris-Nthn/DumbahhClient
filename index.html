@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumbahh Client</title>
+<meta name="description" content="A Fabric client mod for Minecraft 1.21.11.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg:#0b0b0c;
+    --fg:#f2f2f2;
+    --muted:#8b8b92;
+    --line:#222226;
+    --accent:#ff4655;
+    --accent-glow:rgba(255,70,85,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Animated background canvas */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .page-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 48px;
+    width: 100%;
+  }
+  .content {
+    max-width: 560px;
+  }
+  .logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 14px;
+    box-shadow:
+      0 8px 32px rgba(255,70,85,0.12),
+      0 2px 8px rgba(0,0,0,0.4);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .logo:hover {
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow:
+      0 16px 48px rgba(255,70,85,0.2),
+      0 4px 16px rgba(0,0,0,0.5);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--fg) 0%, #b0b0b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: left;
+  }
+  .sub {
+    color: var(--muted);
+    margin-top: 16px;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .button {
+    margin-top: 36px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--accent) 0%, #e03a4a 100%);
+    color: var(--bg);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow:
+      0 4px 24px var(--accent-glow),
+      0 1px 2px rgba(0,0,0,0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+  }
+  .button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 32px var(--accent-glow),
+      0 2px 8px rgba(0,0,0,0.4);
+    opacity: 1;
+  }
+  .button:hover::before { opacity: 1; }
+  .button:active { transform: translateY(0); }
+  .button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .feature-card:hover {
+    transform: translateX(8px);
+    border-color: var(--accent);
+    background: rgba(255,70,85,0.06);
+  }
+  .feature-card strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .feature-card span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .art-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .art-img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow:
+      0 16px 48px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(255,70,85,0.08) inset;
+    opacity: 0.95;
+    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .art-img:hover {
+    opacity: 1;
+    transform: scale(1.01);
+    box-shadow:
+      0 24px 64px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(255,70,85,0.2) inset;
+  }
+  footer {
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 24px 48px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+  }
+  @media (max-width: 980px) {
+    main {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .content { max-width: 100%; }
+    h1, .sub { text-align: center; }
+    .button { margin-left: auto; margin-right: auto; display: block; text-align: center; }
+    .feature-card:hover { transform: translateY(-4px); }
+    .art-side { order: -1; }
+    footer { padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bg-canvas { display: none; }
+    .button, .feature-card, .art-img, .logo { transition: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="page-wrap">
+  <main>
+    <div class="content">
+      <img class="logo" src="https://github.com/Noctaris-Nthn/DumbahhClient/raw/main/src/main/resources/assets/dumbahh/icon.png" alt="Dumbahh Client logo" loading="eager" decoding="async" onerror="this.src='logo.png'">
+      <h1>Dumbahh Client</h1>
+      <p class="sub">A Fabric client mod for Minecraft 1.21.11.</p>
+
+      <a class="button"
+         href="https://github.com/Noctaris-Nthn/DumbahhClient/releases/download/main/dumbahh-client-0.6.7-prot4.jar"
+         download="dumbahh-client-0.6.7-prot4.jar">
+        Download
+      </a>
+
+      <div class="features">
+        <div class="feature-card">
+          <strong>Modules</strong>
+          <span>Toggle what you want</span>
+        </div>
+        <div class="feature-card">
+          <strong>HUD</strong>
+          <span>Info on your screen</span>
+        </div>
+        <div class="feature-card">
+          <strong>Sky effects</strong>
+          <span>A nicer view</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-side">
+      <img class="art-img" src="https://github.com/Noctaris-Nthn/DumbahhClient/raw/main/src/main/resources/assets/dumbahh/textures/gui/goon/art12.png" alt="Dumbahh Client artwork" loading="lazy" decoding="async" onerror="this.src='art12.png'">
+    </div>
+  </main>
+
+  <footer>Not affiliated with Mojang or Microsoft.</footer>
+</div>
+
+<script>
+/* Optimized animated background — grid-based spatial partitioning, robust wrapping */
+(() => {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+  let dpr = 1;
+  let particles = [];
+  const PARTICLE_COUNT = 60;
+  const CONNECT_DIST = 160;
+  const CONNECT_DIST_SQ = CONNECT_DIST * CONNECT_DIST;
+  const BASE_SPEED = 0.35;
+  const CELL_SIZE = CONNECT_DIST;
+  let grid = null;
+  let cols = 0, rows = 0;
+  let cw = 0, ch = 0; // canvas logical width/height
+  let cwExt = 0, chExt = 0; // extended bounds for wrapping
+  const WRAP_MARGIN = 40;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = canvas.width = innerWidth * dpr;
+    ch = canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // logical size
+    cw = innerWidth;
+    ch = innerHeight;
+    cwExt = cw + WRAP_MARGIN * 2;
+    chExt = ch + WRAP_MARGIN * 2;
+    initGrid();
+    initParticles();
+  }
+
+  function initGrid() {
+    cols = Math.ceil(cwExt / CELL_SIZE) + 1;
+    rows = Math.ceil(chExt / CELL_SIZE) + 1;
+    grid = new Array(cols * rows);
+    for (let i = 0; i < grid.length; i++) grid[i] = [];
+  }
+
+  function gridIndex(x, y) {
+    // x, y are in extended space [0, cwExt) x [0, chExt)
+    const cx = Math.floor(x / CELL_SIZE);
+    const cy = Math.floor(y / CELL_SIZE);
+    if (cx < 0 || cx >= cols || cy < 0 || cy >= rows) return -1;
+    return cy * cols + cx;
+  }
+
+  function initParticles() {
+    particles = [];
+    for (let i = 0; i < grid.length; i++) grid[i].length = 0;
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      // spawn in extended space
+      const ex = Math.random() * cwExt;
+      const ey = Math.random() * chExt;
+      const p = {
+        ex, ey, // extended coordinates
+        vx: (Math.random() - 0.5) * BASE_SPEED,
+        vy: (Math.random() - 0.5) * BASE_SPEED,
+        r: Math.random() * 2 + 0.8,
+        alpha: Math.random() * 0.45 + 0.15,
+        cell: -1
+      };
+      p.cell = gridIndex(p.ex, p.ey);
+      if (p.cell >= 0) grid[p.cell].push(p);
+      particles.push(p);
+    }
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, cw, ch);
+
+    // clear grid
+    for (let i = 0; i < grid.length; i++) grid[i].length = 0;
+
+    for (const p of particles) {
+      p.ex += p.vx;
+      p.ey += p.vy;
+
+      // Wrap in extended space
+      if (p.ex < 0) p.ex += cwExt;
+      if (p.ex >= cwExt) p.ex -= cwExt;
+      if (p.ey < 0) p.ey += chExt;
+      if (p.ey >= chExt) p.ey -= chExt;
+
+      // Update grid cell
+      const newCell = gridIndex(p.ex, p.ey);
+      if (newCell !== p.cell) {
+        p.cell = newCell;
+      }
+      if (p.cell >= 0) grid[p.cell].push(p);
+
+      // Draw only if in visible area
+      const vx = p.ex - WRAP_MARGIN;
+      const vy = p.ey - WRAP_MARGIN;
+      if (vx >= -p.r && vx <= cw + p.r && vy >= -p.r && vy <= ch + p.r) {
+        ctx.beginPath();
+        ctx.arc(vx, vy, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,70,85,${p.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    // Draw connections - only check neighboring cells
+    ctx.lineWidth = 0.6;
+    for (let cy = 0; cy < rows; cy++) {
+      for (let cx = 0; cx < cols; cx++) {
+        const cellIdx = cy * cols + cx;
+        const cellParticles = grid[cellIdx];
+        if (!cellParticles.length) continue;
+
+        // Check particles in this cell against each other
+        for (let i = 0; i < cellParticles.length; i++) {
+          const p1 = cellParticles[i];
+          for (let j = i + 1; j < cellParticles.length; j++) {
+            const p2 = cellParticles[j];
+            const dx = p1.ex - p2.ex;
+            const dy = p1.ey - p2.ey;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < CONNECT_DIST_SQ) {
+              const dist = Math.sqrt(distSq);
+              const opacity = (1 - dist / CONNECT_DIST) * 0.13;
+              const vx1 = p1.ex - WRAP_MARGIN;
+              const vy1 = p1.ey - WRAP_MARGIN;
+              const vx2 = p2.ex - WRAP_MARGIN;
+              const vy2 = p2.ey - WRAP_MARGIN;
+              // Only draw if at least one endpoint is near visible area
+              if ((vx1 >= -CONNECT_DIST && vx1 <= cw + CONNECT_DIST && vy1 >= -CONNECT_DIST && vy1 <= ch + CONNECT_DIST) ||
+                  (vx2 >= -CONNECT_DIST && vx2 <= cw + CONNECT_DIST && vy2 >= -CONNECT_DIST && vy2 <= ch + CONNECT_DIST)) {
+                ctx.beginPath();
+                ctx.moveTo(vx1, vy1);
+                ctx.lineTo(vx2, vy2);
+                ctx.strokeStyle = `rgba(255,70,85,${opacity})`;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // Check against neighboring cells (right, down, down-right, down-left)
+        const neighbors = [
+          cellIdx + 1,           // right
+          cellIdx + cols,        // down
+          cellIdx + cols + 1,    // down-right
+          cellIdx + cols - 1     // down-left
+        ];
+
+        for (const nIdx of neighbors) {
+          if (nIdx >= 0 && nIdx < grid.length) {
+            const nParticles = grid[nIdx];
+            if (!nParticles.length) continue;
+            for (const p1 of cellParticles) {
+              for (const p2 of nParticles) {
+                const dx = p1.ex - p2.ex;
+                const dy = p1.ey - p2.ey;
+                const distSq = dx * dx + dy * dy;
+                if (distSq < CONNECT_DIST_SQ) {
+                  const dist = Math.sqrt(distSq);
+                  const opacity = (1 - dist / CONNECT_DIST) * 0.13;
+                  const vx1 = p1.ex - WRAP_MARGIN;
+                  const vy1 = p1.ey - WRAP_MARGIN;
+                  const vx2 = p2.ex - WRAP_MARGIN;
+                  const vy2 = p2.ey - WRAP_MARGIN;
+                  if ((vx1 >= -CONNECT_DIST && vx1 <= cw + CONNECT_DIST && vy1 >= -CONNECT_DIST && vy1 <= ch + CONNECT_DIST) ||
+                      (vx2 >= -CONNECT_DIST && vx2 <= cw + CONNECT_DIST && vy2 >= -CONNECT_DIST && vy2 <= ch + CONNECT_DIST)) {
+                    ctx.beginPath();
+                    ctx.moveTo(vx1, vy1);
+                    ctx.lineTo(vx2, vy2);
+                    ctx.strokeStyle = `rgba(255,70,85,${opacity})`;
+                    ctx.stroke();
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
